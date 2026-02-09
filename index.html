@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Teddy Day ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #1b1f3b, #0b0d1a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* 🌙 Stars */
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 70% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+        radial-gradient(2px 2px at 80% 20%, #fff, transparent);
+      animation: twinkle 6s infinite alternate;
+      opacity: 0.6;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.3; }
+      to { opacity: 0.7; }
+    }
+
+    /* 🕯 Candles */
+    .candle {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(
+        circle,
+        rgba(255, 190, 130, 0.35),
+        rgba(255, 150, 80, 0.2),
+        transparent 70%
+      );
+      filter: blur(30px);
+      animation: flicker 3.5s infinite ease-in-out;
+      z-index: 0;
+    }
+
+    .candle.left {
+      left: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .candle.right {
+      right: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+      animation-delay: 1.5s;
+    }
+
+    @keyframes flicker {
+      0%   { opacity: 0.5; transform: translateY(-50%) scale(1); }
+      25%  { opacity: 0.65; transform: translateY(-50%) scale(1.05); }
+      50%  { opacity: 0.45; transform: translateY(-50%) scale(0.98); }
+      75%  { opacity: 0.6; transform: translateY(-50%) scale(1.03); }
+      100% { opacity: 0.55; transform: translateY(-50%) scale(1); }
+    }
+
+    /* 💌 Card */
+    .card {
+      background: rgba(25, 28, 55, 0.95);
+      padding: 35px 25px;
+      border-radius: 28px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow:
+        0 0 40px rgba(255, 79, 123, 0.25),
+        0 0 80px rgba(150, 150, 255, 0.15);
+      animation: zoomIn 1s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff8fb1;
+      font-size: 36px;
+      text-shadow: 0 0 10px rgba(255,143,177,0.6);
+    }
+
+    .teddy {
+      font-size: 90px;
+      margin: 15px 0;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(255,255,255,0.4));
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    p {
+      color: #d6d6f0;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff5f9e, #c77dff);
+      color: white;
+      box-shadow: 0 0 20px rgba(199,125,255,0.6);
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 10px;
+      background: #444;
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    .hidden-msg {
+      display: none;
+      margin-top: 18px;
+      font-size: 18px;
+      color: #ffb3d9;
+      text-shadow: 0 0 8px rgba(255,179,217,0.6);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 4s linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stars"></div>
+  <div class="candle left"></div>
+  <div class="candle right"></div>
+
+  <div class="card">
+    <h1>Happy Teddy Day ❤️</h1>
+    <div class="teddy">🧸</div>
+
+    <p>
+      This teddy carries all my hugs, warmth  
+      and love straight to you 🤍  
+      Late night, candle light… just us 💕
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="hugTeddy()">Hug the Teddy 🫂</button>
+      <button id="noBtn">No Hug ❌</button>
+    </div>
+
+    <div class="hidden-msg" id="loveMsg">
+      You chose the right option 😌💖  
+      Unlimited hugs, kisses & cuddles unlocked 🫂😘
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    const messages = [
+      "Are you sure? 🥺",
+      "That hurts 😭",
+      "Teddy is sad 🧸💔",
+      "Just one hug 👉👈",
+      "Don’t be cruel 😔",
+      "Last chance 😳",
+      "Okay okay I give up 😭"
+    ];
+
+    let index = 0;
+
+    noBtn.addEventListener("mouseover", moveAndTalk);
+    noBtn.addEventListener("click", moveAndTalk);
+
+    function moveAndTalk() {
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      noBtn.innerText = messages[index];
+      index = (index + 1) % messages.length;
+    }
+
+    function hugTeddy() {
+      document.getElementById("loveMsg").style.display = "block";
+      for (let i = 0; i < 20; i++) createHeart();
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "0px";
+      heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+  </script>
+
+</body>
+  </html>
